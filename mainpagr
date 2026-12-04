@@ -1,1 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>白月梨花的小站</title>
+<style>
+  :root{
+    /* 木质主色系 */
+    --wood-darkest:#2E1B12;
+    --wood-dark:#4E342E;
+    --wood:#6D4C41;
+    --wood-mid:#8D6E63;
+    --wood-light:#A1887F;
+    --wood-pale:#D7CCC8;
+    --cream:#F6F0E6;
+    --cream-soft:#FBF7F0;
+    --amber:#C8892F;
+    --amber-soft:#E0A94A;
+    --text:#3A2A22;
+    --text-soft:#6B574C;
 
+    /* 背景图片：改这里 */
+    --bg-image: url("https://www.dmoe.cc/random.php");
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  [hidden]{display:none !important}
+
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    line-height:1.75;
+    background-color:var(--cream);
+    background-image:var(--bg-image);
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg,
+      rgba(246,240,230,.90) 0%,
+      rgba(246,240,230,.82) 40%,
+      rgba(246,240,230,.90) 100%);
+    z-index:-1;
+    pointer-events:none;
+  }
+
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  /* ================= 顶部导航 ================= */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(153, 89, 59, 0.88);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:2px solid rgba(193, 150, 90, 0.45);
+    box-shadow:0 4px 20px rgba(46,27,18,.25);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;gap:16px;
+  }
+  .logo{
+    font-size:20px;font-weight:700;text-decoration:none;
+    white-space:nowrap;letter-spacing:1px;color:var(--cream);
+  }
+  .logo span{color:var(--amber-soft)}
+
+  .nav{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .nav-btn{
+    display:inline-block;
+    padding:9px 20px;
+    font-size:15px;
+    color:var(--wood-pale);
+    text-decoration:none;
+    background:rgba(164, 121, 107, 0.35);
+    border:1px solid rgba(215,204,200,.28);
+    border-radius:999px;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .nav-btn:hover{
+    background:var(--amber);
+    border-color:var(--amber);
+    color:var(--wood-darkest);
+    transform:translateY(-1px);
+    box-shadow:0 6px 16px rgba(200,137,47,.4);
+  }
+  .nav-btn.active{
+    background:var(--amber);
+    border-color:var(--amber);
+    color:var(--wood-darkest);
+    font-weight:600;
+  }
+
+  /* —— 导航右侧：登录按钮 / 头像 —— */
+  .header-right{
+    display:flex;align-items:center;gap:10px;
+    flex-shrink:0;
+  }
+
+  .login-btn{
+    background:linear-gradient(180deg,var(--amber),#B4761F);
+    border:1px solid #B4761F;
+    color:var(--wood-darkest);
+    font-weight:700;
+    padding:9px 24px;
+  }
+  .login-btn:hover{
+    background:linear-gradient(180deg,var(--amber-soft),var(--amber));
+    border-color:var(--amber);
+    color:var(--wood-darkest);
+  }
+
+  .avatar-link{
+    display:inline-flex;
+    width:44px;height:44px;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid rgba(200,137,47,.8);
+    box-shadow:0 0 0 3px rgba(200,137,47,.18);
+    transition:all .25s ease;
+    text-decoration:none;
+    background:var(--wood-mid);
+  }
+  .avatar-link:hover{
+    transform:translateY(-2px) scale(1.06);
+    border-color:var(--amber-soft);
+    box-shadow:0 0 0 4px rgba(200,137,47,.35),0 8px 18px rgba(46,27,18,.35);
+  }
+  .avatar-link img{
+    width:100%;height:100%;
+    object-fit:cover;display:block;
+  }
+
+  .menu-toggle{
+    display:none;
+    width:42px;height:42px;
+    border:1px solid rgba(215,204,200,.35);
+    background:rgba(109,76,65,.4);
+    border-radius:10px;
+    cursor:pointer;
+    align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;
+  }
+  .menu-toggle span{
+    display:block;width:18px;height:2px;
+    background:var(--wood-pale);border-radius:2px;
+  }
+
+  /* ================= 主视觉区 ================= */
+  .hero{padding:88px 0 96px}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-text h1{
+    font-size:42px;line-height:1.32;font-weight:800;
+    letter-spacing:.5px;color:var(--wood-darkest);
+    margin-bottom:20px;
+  }
+  .hero-text h1 em{
+    font-style:normal;color:var(--amber);position:relative;
+  }
+  .hero-text h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:4px;height:8px;
+    background:linear-gradient(90deg,rgba(200,137,47,.35),rgba(200,137,47,0));
+    border-radius:4px;z-index:-1;
+  }
+  .hero-text p{
+    font-size:17px;color:var(--text-soft);
+    max-width:520px;margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  .btn{
+    display:inline-block;padding:13px 32px;
+    font-size:16px;text-decoration:none;border-radius:10px;
+    transition:all .25s ease;letter-spacing:.5px;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,var(--wood),var(--wood-dark));
+    color:var(--cream);
+    border:1px solid var(--wood-dark);
+    box-shadow:0 8px 20px rgba(78,52,46,.32);
+  }
+  .btn-primary:hover{
+    background:linear-gradient(180deg,var(--wood-dark),var(--wood-darkest));
+    transform:translateY(-2px);
+    box-shadow:0 12px 26px rgba(78,52,46,.4);
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,.65);
+    color:var(--wood-dark);
+    border:1px solid var(--wood-light);
+  }
+  .btn-ghost:hover{
+    background:#fff;border-color:var(--amber);color:var(--amber);
+    transform:translateY(-2px);
+  }
+
+  .hero-figure{position:relative}
+  .hero-figure img{
+    display:block;width:100%;height:auto;
+    aspect-ratio:4/3;object-fit:cover;
+    border-radius:16px;
+    border:10px solid #8B5E3C;
+    box-shadow:
+      0 0 0 1px rgba(46,27,18,.4),
+      0 20px 48px rgba(46,27,18,.35),
+      inset 0 0 30px rgba(46,27,18,.25);
+    background:linear-gradient(135deg,#A1887F,#6D4C41);
+  }
+  .hero-figure::after{
+    content:"";position:absolute;
+    left:6%;right:6%;bottom:-16px;height:22px;
+    background:radial-gradient(ellipse at center,rgba(46,27,18,.32),transparent 70%);
+    filter:blur(4px);
+  }
+
+  /* ================= 内容栏目 ================= */
+  .features{
+    padding:80px 0 96px;
+    background:rgba(251,247,240,.72);
+    border-top:1px solid rgba(161,136,127,.35);
+    border-bottom:1px solid rgba(161,136,127,.35);
+    backdrop-filter:blur(2px);
+  }
+  .section-title{
+    text-align:center;font-size:30px;font-weight:700;
+    color:var(--wood-darkest);margin-bottom:12px;letter-spacing:1px;
+  }
+  .section-title::after{
+    content:"";display:block;width:56px;height:3px;
+    margin:14px auto 0;background:var(--amber);border-radius:2px;
+  }
+  .section-desc{
+    text-align:center;color:var(--text-soft);
+    margin-bottom:48px;font-size:16px;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+  }
+  .card{
+    background:rgba(255,255,255,.86);
+    border:1px solid rgba(161,136,127,.4);
+    border-radius:14px;padding:30px 26px;
+    box-shadow:0 4px 16px rgba(78,52,46,.1);
+    transition:all .28s ease;
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--wood),var(--amber),var(--wood-mid));
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(200,137,47,.55);
+    box-shadow:0 18px 40px rgba(78,52,46,.2);
+  }
+  .card-icon{
+    width:46px;height:46px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--wood-light),var(--wood));
+    color:var(--cream);font-weight:700;margin-bottom:18px;
+  }
+  .card h3{font-size:19px;margin-bottom:10px;color:var(--wood-dark)}
+  .card p{font-size:15px;color:var(--text-soft);margin-bottom:18px}
+  .card-link{
+    font-size:15px;color:var(--amber);
+    text-decoration:none;font-weight:600;
+  }
+  .card-link:hover{text-decoration:underline}
+
+  /* ================= 页脚 ================= */
+  .site-footer{
+    background:linear-gradient(180deg,var(--wood-darkest),#241209);
+    color:var(--wood-pale);
+    padding:52px 0 34px;
+    text-align:center;font-size:14px;
+    border-top:3px solid var(--amber);
+  }
+  .footer-links{
+    display:flex;gap:26px;justify-content:center;flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .footer-links a{
+    color:var(--wood-pale);text-decoration:none;
+    transition:.2s;border-bottom:1px solid transparent;
+  }
+  .footer-links a:hover{
+    color:var(--amber-soft);border-bottom-color:var(--amber-soft);
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-text{order:1}
+    .hero-figure{order:2}
+    .hero-text h1{font-size:34px}
+    .hero-text p{max-width:none}
+  }
+
+  @media (max-width:860px){
+    .menu-toggle{display:flex}
+    .nav{
+      position:absolute;top:74px;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:8px;
+      background:rgba(46,27,18,.97);
+      padding:16px 24px 22px;
+      border-bottom:2px solid rgba(200,137,47,.45);
+      box-shadow:0 12px 24px rgba(46,27,18,.3);
+      display:none;margin-left:0;
+    }
+    .nav.open{display:flex}
+    .nav-btn{text-align:center;padding:12px 20px}
+    .hero{padding:56px 0 64px}
+    .hero-text h1{font-size:28px}
+    .hero-text p{font-size:15px}
+    .hero-figure img{border-width:7px}
+    .features{padding:52px 0 64px}
+    .section-title{font-size:24px}
+    .avatar-link{width:40px;height:40px}
+    .login-btn{padding:8px 18px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 顶部导航栏 ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a href="/" class="logo">白月梨花的<span>小站</span></a>
+
+    <nav class="nav" id="nav">
+      <a href="/" class="nav-btn active">主页</a>
+      <a href="./about.html" class="nav-btn">关于我们</a>
+      <a href="./tools/index.html" class="nav-btn">工具集</a>
+      <a href="./luntan/forum.html" class="nav-btn">论坛</a>
+      <a href="./comment/public/index.html" class="nav-btn">言叶广场</a>
+    </nav>
+
+    <!-- 右侧：未登录→登录按钮；已登录→头像 -->
+    <div class="header-right">
+
+      <a href="/login" class="nav-btn login-btn" id="loginBtn">登录</a>
+
+      <a href="/profile" class="avatar-link" id="avatarLink" hidden title="个人中心">
+        <img id="avatarImg" src="/avatar/default.svg" alt="个人中心">
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+  </div>
+</header>
+
+<!-- ================= 主视觉区 ================= -->
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div class="hero-text">
+          <h1>白月梨花的<em>小站</em></h1>
+          <p>欢迎来到梨花的小站，来看看什么呢</p>
+          <div class="hero-actions">
+            <a href=".\about.html" class="btn btn-primary">了解我们</a>
+            <a href=".\tools\index.html" class="btn btn-ghost">工具集</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="./image/1.png" alt="主图">
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 内容栏目 ================= -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">栏目标题</h2>
+      <p class="section-desc">这里可以写一段栏目说明文字</p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>卡片标题</h3>
+          <p>这里是卡片的描述文字，可以简单介绍这个栏目的内容。</p>
+          <a href="你的链接" class="card-link">页面 →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>卡片标题</h3>
+          <p>这里是卡片的描述文字，可以简单介绍这个栏目的内容。</p>
+          <a href="你的链接" class="card-link">页面 →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>卡片标题</h3>
+          <p>这里是卡片的描述文字，可以简单介绍这个栏目的内容。</p>
+          <a href="你的链接" class="card-link">页面 →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="./shared">公用网盘</a>
+      <a href="你的链接">页面</a>
+      <a href="你的链接">页面</a>
+      <a href="你的链接">页面</a>
+    </div>
+    <p>© 2026 Shirorika · 保留所有权利</p>
+  </div>
+</footer>
+
+<script>
+  /* ---------- 移动端菜单 ---------- */
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+
+  menuToggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+  });
+
+  nav.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => nav.classList.remove('open'));
+  });
+
+  /* ---------- 登录状态检测：切换 登录按钮 / 头像 ---------- */
+  const loginBtn  = document.getElementById('loginBtn');
+  const avatarLink = document.getElementById('avatarLink');
+  const avatarImg  = document.getElementById('avatarImg');
+
+  // 头像加载失败时回退到默认头像
+  avatarImg.addEventListener('error', () => {
+    avatarImg.src = '/avatar/default.svg';
+  });
+
+  async function initAuth() {
+    try {
+      const res = await fetch('/api/me', { credentials: 'same-origin' });
+      const data = await res.json();
+
+      if (data.ok && data.user) {
+        // 已登录
+        loginBtn.hidden = true;
+        avatarLink.hidden = false;
+        avatarLink.title = data.user.username + ' · 个人中心';
+        avatarImg.src = data.user.avatar || '/avatar/default.svg';
+        avatarImg.alt = data.user.username + '的头像';
+      } else {
+        // 未登录
+        loginBtn.hidden = false;
+        avatarLink.hidden = true;
+      }
+    } catch (e) {
+      // 接口不可用时（例如纯静态预览），保持登录按钮
+      loginBtn.hidden = false;
+      avatarLink.hidden = true;
+    }
+  }
+
+  initAuth();
+
+  /* ---------- 主图容错 ---------- */
+  const heroImg = document.querySelector('.hero-figure img');
+  if (heroImg) {
+    heroImg.addEventListener('error', () => {
+      heroImg.alt = './image/1.png';
+      console.warn('主图加载失败：请检查 “你的图片” 是否已替换为有效地址');
+    });
+  }
+</script>
+
+</body>
+</html>
